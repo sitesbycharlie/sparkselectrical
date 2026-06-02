@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparks Electrical – Electricians Dublin | 083 800 1644</title>
+<meta name="description" content="RECI registered electricians in Dublin. Fast, reliable, fully insured. Emergency callouts 7 days. Call Dan: 083 800 1644.">
+<meta name="keywords" content="electrician Dublin, electricians Dublin, emergency electrician Dublin, RECI registered electrician, EV charger installation Dublin, domestic electrician Dublin, rewire Dublin">
+<link rel="canonical" href="https://sparkselectrical.ie/">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090b;
+  --surface:#0e1014;
+  --line:rgba(255,255,255,.08);
+  --fg:#f0ede6;
+  --muted:#6b7280;
+  --accent:#f5c518;
+  --orange:#ff6b1a;
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-b);overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.25}
+
+/* COMIC BUTTON */
+.comic-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 32px;
+  font-size:16px;font-weight:700;font-family:var(--font-b);letter-spacing:.4px;
+  text-align:center;text-decoration:none;
+  color:#08090b;
+  background:var(--accent);
+  border:2px solid #08090b;
+  border-radius:6px;
+  box-shadow:4px 4px 0px #08090b;
+  transition:all .2s ease;
+  cursor:pointer;
+  position:relative;z-index:1;
+  white-space:nowrap;
+}
+.comic-button:hover{
+  background:#08090b;
+  color:var(--accent);
+  border-color:var(--accent);
+  box-shadow:4px 4px 0px var(--accent);
+}
+.comic-button:active{
+  background:var(--orange);
+  color:#08090b;
+  border-color:#08090b;
+  box-shadow:none;
+  transform:translateY(3px);
+}
+.comic-button.full{width:100%}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:99;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:64px;
+  background:rgba(8,9,11,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-family:var(--font-d);font-size:22px;letter-spacing:2px;color:var(--fg);text-decoration:none}
+.logo b{color:var(--accent)}
+
+/* HERO */
+#hero{
+  position:relative;z-index:1;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 40px 60px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:28px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{
+  font-family:var(--font-d);
+  font-size:clamp(64px,12vw,110px);
+  line-height:.92;letter-spacing:2px;
+  margin-bottom:28px;
+}
+h1 em{color:var(--accent);font-style:normal}
+.hero-sub{
+  font-size:18px;color:var(--muted);line-height:1.65;font-weight:300;
+  max-width:480px;margin:0 auto 44px;
+}
+.hero-actions{
+  display:flex;gap:16px;flex-wrap:wrap;
+  align-items:center;justify-content:center;
+}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--muted);font-size:14px;font-weight:500;
+  text-decoration:none;padding:8px 0;
+  border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.btn-ghost:hover{color:var(--fg);border-color:var(--line)}
+.trust{
+  display:flex;align-items:center;justify-content:center;
+  gap:20px;flex-wrap:wrap;
+  margin-top:52px;padding-top:52px;
+  border-top:1px solid var(--line);
+  width:100%;max-width:680px;
+}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
+.trust-item strong{color:var(--fg);font-weight:600}
+.divider{width:1px;height:18px;background:var(--line)}
+
+/* SERVICES */
+#services{position:relative;z-index:1;padding:80px 40px;border-top:1px solid var(--line)}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:40px;text-align:center}
+.services-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);max-width:900px;margin:0 auto}
+.srv{background:var(--bg);padding:32px 28px;display:flex;align-items:flex-start;gap:20px;transition:background .2s}
+.srv:hover{background:var(--surface)}
+.srv-num{font-family:var(--font-d);font-size:13px;color:var(--accent);letter-spacing:1px;margin-top:3px;flex-shrink:0}
+.srv-name{font-size:16px;font-weight:600;margin-bottom:6px}
+.srv-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* PROOF */
+#proof{
+  position:relative;z-index:1;padding:80px 40px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:160px 1fr;gap:80px;align-items:center;
+  max-width:900px;margin:0 auto;
+}
+.score-block{text-align:center}
+.score-num{font-family:var(--font-d);font-size:88px;color:var(--accent);line-height:1}
+.score-stars{font-size:20px;color:var(--accent);letter-spacing:3px;margin:6px 0}
+.score-label{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.reviews{display:flex;flex-direction:column;gap:20px}
+.review{padding:22px 24px;background:var(--surface);border-left:2px solid var(--accent)}
+.rev-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rev-name{font-weight:600;font-size:14px}
+.rev-loc{font-size:12px;color:var(--muted)}
+.rev-stars{color:var(--accent);font-size:13px}
+.rev-text{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300;font-style:italic}
+
+/* AREAS TICKER */
+.areas{
+  position:relative;z-index:1;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:14px 40px 16px;
+  overflow:hidden;
+}
+.areas-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block}
+.areas-track{overflow:hidden}
+.areas-scroll{display:flex;gap:28px;animation:ticker 55s linear infinite;white-space:nowrap;width:max-content}
+.areas-scroll span{font-size:13px;color:var(--muted);font-weight:500}
+.areas-scroll span.dot-sep{color:rgba(245,197,24,.3)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* CONTACT */
+#contact{position:relative;z-index:1;padding:80px 40px;border-top:1px solid var(--line)}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:start;margin-top:40px;
+  max-width:900px;margin-left:auto;margin-right:auto;
+}
+.contact-heading{font-family:var(--font-d);font-size:clamp(40px,6vw,60px);line-height:.95;letter-spacing:1px;margin-bottom:20px}
+.contact-heading em{color:var(--accent);font-style:normal}
+.contact-desc{font-size:15px;color:var(--muted);line-height:1.7;font-weight:300;margin-bottom:32px}
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.clink{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 20px;background:var(--surface);
+  border:1px solid var(--line);text-decoration:none;
+  transition:border-color .2s,transform .2s;
+}
+.clink:hover{border-color:rgba(245,197,24,.4);transform:translateX(4px)}
+.clink-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.clink-val{font-size:15px;font-weight:600;color:var(--fg)}
+.clink-icon{font-size:22px;flex-shrink:0}
+.form-wrap{background:var(--surface);border:1px solid var(--line);padding:32px}
+.form-wrap h3{font-family:var(--font-d);font-size:28px;letter-spacing:1px;margin-bottom:6px}
+.form-wrap p{font-size:13px;color:var(--muted);margin-bottom:24px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ff{margin-bottom:10px}
+.ff label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ff input,.ff select,.ff textarea{
+  width:100%;background:var(--bg);border:1px solid var(--line);
+  color:var(--fg);font-family:var(--font-b);font-size:14px;
+  padding:12px 14px;outline:none;transition:border-color .2s;-webkit-appearance:none;
+}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--accent)}
+.ff textarea{height:80px;resize:none}
+.ff select option{background:var(--bg)}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--line);
+  padding:28px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-logo{font-family:var(--font-d);font-size:18px;letter-spacing:2px;color:var(--muted)}
+.footer-logo b{color:var(--accent)}
+footer p{font-size:12px;color:var(--muted)}
+
+/* ── MOBILE ── */
+@media(max-width:700px){
+  nav{padding:0 20px;height:60px}
+  .logo{font-size:18px}
+  /* shrink nav button on mobile */
+  nav .comic-button{font-size:13px;padding:8px 14px;box-shadow:3px 3px 0 #08090b;gap:6px}
+
+  #hero{padding:90px 24px 56px;min-height:100svh}
+  h1{font-size:clamp(56px,18vw,78px)}
+  .hero-sub{font-size:16px}
+  .hero-actions{flex-direction:column;width:100%;gap:12px}
+  /* full-width call button on mobile hero */
+  #hero .comic-button{width:100%;font-size:18px;padding:18px 24px;box-shadow:4px 4px 0 #08090b}
+  .btn-ghost{align-self:center}
+  .trust{gap:14px;padding-top:40px;margin-top:40px}
+  .divider{display:none}
+  .trust-item{font-size:12px}
+
+  #services{padding:60px 24px}
+  .section-tag{margin-bottom:28px}
+  .services-list{grid-template-columns:1fr}
+  .srv{padding:24px 20px}
+
+  #proof{
+    grid-template-columns:1fr;gap:32px;
+    padding:60px 24px;
+    max-width:100%;
+  }
+  .score-block{display:flex;align-items:center;gap:20px;text-align:left}
+  .score-num{font-size:64px}
+  .score-stars{margin:0;font-size:18px}
+
+  .areas{padding:12px 24px 14px}
+
+  #contact{padding:60px 24px}
+  .contact-grid{grid-template-columns:1fr;gap:36px;margin-top:32px}
+  .contact-heading{font-size:clamp(38px,12vw,54px)}
+  .frow{grid-template-columns:1fr}
+  .form-wrap{padding:24px 20px}
+  /* full-width submit on mobile */
+  .form-wrap .comic-button{font-size:15px;padding:16px}
+
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<nav>
+  <a href="#hero" class="logo"><b>SPARKS</b> ELECTRICAL</a>
+  <a href="tel:0838001644" class="comic-button" style="font-size:14px;padding:9px 18px;border-radius:6px">📞 083 800 1644</a>
+</nav>
+
+<section id="hero">
+  <div class="badge"><span class="dot"></span> Available now · Dublin & surrounds</div>
+  <h1>YOUR<br><em>SPARK</em><br>IS ONE<br>CALL AWAY</h1>
+  <p class="hero-sub">RECI registered electricians serving Dublin.</p>
+  <div class="hero-actions">
+    <a href="tel:0838001644" class="comic-button">📞 <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px">083 800 1644</span></a>
+    <a href="#contact" class="btn-ghost">Get a free quote →</a>
+  </div>
+  <div class="trust">
+    <div class="trust-item">⭐ <strong>5.0</strong> Google Rating</div>
+    <div class="divider"></div>
+    <div class="trust-item">✅ <strong>RECI</strong> Registered</div>
+    <div class="divider"></div>
+    <div class="trust-item">🛡 <strong>Fully</strong> Insured</div>
+    <div class="divider"></div>
+    <div class="trust-item">⚡ <strong>Same-day</strong> callouts</div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-tag">What we do</p>
+  <div class="services-list">
+    <div class="srv"><span class="srv-num">01</span><div><div class="srv-name">Domestic Installations</div><div class="srv-desc">Full rewires, consumer unit upgrades, new circuits, sockets & lighting.</div></div></div>
+    <div class="srv"><span class="srv-num">02</span><div><div class="srv-name">Fault Finding & Repairs</div><div class="srv-desc">Tripping breakers, outages, flickering lights — diagnosed and fixed same visit.</div></div></div>
+    <div class="srv"><span class="srv-num">03</span><div><div class="srv-name">EV Charger Installation</div><div class="srv-desc">SEAI grant-ready home charger fitting. All major brands supported.</div></div></div>
+    <div class="srv"><span class="srv-num">04</span><div><div class="srv-name">Emergency Callouts</div><div class="srv-desc">Lost power or exposed wiring? Available 7 days across Dublin.</div></div></div>
+    <div class="srv"><span class="srv-num">05</span><div><div class="srv-name">Commercial Electrical</div><div class="srv-desc">Offices, retail fit-outs, commercial certification and compliance.</div></div></div>
+    <div class="srv"><span class="srv-num">06</span><div><div class="srv-name">Testing & Certs</div><div class="srv-desc">PIR reports, completion certs, rental compliance testing.</div></div></div>
+  </div>
+</section>
+
+<section id="proof" style="padding:80px 40px;border-top:1px solid var(--line)">
+  <div class="score-block">
+    <div class="score-num">5.0</div>
+    <div class="score-stars">★★★★★</div>
+    <div class="score-label">Google Reviews</div>
+  </div>
+  <div class="reviews">
+    <div class="review">
+      <div class="rev-header"><div><div class="rev-name">Sarah O'Brien</div><div class="rev-loc">Ranelagh, D6</div></div><div class="rev-stars">★★★★★</div></div>
+      <div class="rev-text">Dan came out same day, had the full rewire done within the week. Fair price, already recommended to three neighbours.</div>
+    </div>
+    <div class="review">
+      <div class="rev-header"><div><div class="rev-name">Mark Flynn</div><div class="rev-loc">Clontarf, D3</div></div><div class="rev-stars">★★★★★</div></div>
+      <div class="rev-text">Emergency on a Friday at 7pm — Dan picked up, came within the hour. Fixed on the spot. Absolute legend.</div>
+    </div>
+    <div class="review">
+      <div class="rev-header"><div><div class="rev-name">Aoife Murphy</div><div class="rev-loc">Dundrum, D14</div></div><div class="rev-stars">★★★★★</div></div>
+      <div class="rev-text">EV charger installed, Dan handled the SEAI paperwork too. Neat job, great value. Would use again in a heartbeat.</div>
+    </div>
+  </div>
+</section>
+
+<div class="areas">
+  <span class="areas-label">We cover</span>
+  <div class="areas-track">
+    <div class="areas-scroll">
+      <span>Dublin City Centre</span><span class="dot-sep">·</span><span>Ranelagh</span><span class="dot-sep">·</span><span>Rathmines</span><span class="dot-sep">·</span><span>Clontarf</span><span class="dot-sep">·</span><span>Dundrum</span><span class="dot-sep">·</span><span>Dún Laoghaire</span><span class="dot-sep">·</span><span>Stillorgan</span><span class="dot-sep">·</span><span>Blackrock</span><span class="dot-sep">·</span><span>Sandymount</span><span class="dot-sep">·</span><span>Ringsend</span><span class="dot-sep">·</span><span>Ballsbridge</span><span class="dot-sep">·</span><span>Donnybrook</span><span class="dot-sep">·</span><span>Tallaght</span><span class="dot-sep">·</span><span>Lucan</span><span class="dot-sep">·</span><span>Blanchardstown</span><span class="dot-sep">·</span><span>Swords</span><span class="dot-sep">·</span><span>Malahide</span><span class="dot-sep">·</span><span>Portmarnock</span><span class="dot-sep">·</span><span>Santry</span><span class="dot-sep">·</span><span>Drumcondra</span><span class="dot-sep">·</span><span>Glasnevin</span><span class="dot-sep">·</span><span>Finglas</span><span class="dot-sep">·</span><span>Cabinteely</span><span class="dot-sep">·</span><span>Leopardstown</span><span class="dot-sep">·</span><span>Foxrock</span><span class="dot-sep">·</span><span>Bray</span><span class="dot-sep">·</span><span>Greystones</span><span class="dot-sep">·</span><span>Wicklow</span><span class="dot-sep">·</span><span>Kildare</span><span class="dot-sep">·</span><span>Naas</span><span class="dot-sep">·</span>
+      <span>Dublin City Centre</span><span class="dot-sep">·</span><span>Ranelagh</span><span class="dot-sep">·</span><span>Rathmines</span><span class="dot-sep">·</span><span>Clontarf</span><span class="dot-sep">·</span><span>Dundrum</span><span class="dot-sep">·</span><span>Dún Laoghaire</span><span class="dot-sep">·</span><span>Stillorgan</span><span class="dot-sep">·</span><span>Blackrock</span><span class="dot-sep">·</span><span>Sandymount</span><span class="dot-sep">·</span><span>Ringsend</span><span class="dot-sep">·</span><span>Ballsbridge</span><span class="dot-sep">·</span><span>Donnybrook</span><span class="dot-sep">·</span><span>Tallaght</span><span class="dot-sep">·</span><span>Lucan</span><span class="dot-sep">·</span><span>Blanchardstown</span><span class="dot-sep">·</span><span>Swords</span><span class="dot-sep">·</span><span>Malahide</span><span class="dot-sep">·</span><span>Portmarnock</span><span class="dot-sep">·</span><span>Santry</span><span class="dot-sep">·</span><span>Drumcondra</span><span class="dot-sep">·</span><span>Glasnevin</span><span class="dot-sep">·</span><span>Finglas</span><span class="dot-sep">·</span><span>Cabinteely</span><span class="dot-sep">·</span><span>Leopardstown</span><span class="dot-sep">·</span><span>Foxrock</span><span class="dot-sep">·</span><span>Bray</span><span class="dot-sep">·</span><span>Greystones</span><span class="dot-sep">·</span><span>Wicklow</span><span class="dot-sep">·</span><span>Kildare</span><span class="dot-sep">·</span><span>Naas</span><span class="dot-sep">·</span>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <p class="section-tag">Get in touch</p>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-heading">LET'S<br>GET IT<br><em>SORTED</em></div>
+      <p class="contact-desc">Call Dan directly for the fastest response, or drop your details below — we'll get back to you in a spark! ⚡</p>
+      <div class="contact-links">
+        <a href="tel:0838001644" class="clink">
+          <span class="clink-icon">📞</span>
+          <div><div class="clink-label">Call direct</div><div class="clink-val">083 800 1644</div></div>
+        </a>
+        <a href="mailto:dan@sparkselectrical.ie" class="clink">
+          <span class="clink-icon">✉️</span>
+          <div><div class="clink-label">Email</div><div class="clink-val">dan@sparkselectrical.ie</div></div>
+        </a>
+      </div>
+    </div>
+    <div class="form-wrap">
+      <h3>FREE QUOTE</h3>
+      <p>Quick form — we'll call you back fast.</p>
+      <div class="frow">
+        <div class="ff"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="ff"><label>Phone</label><input type="tel" placeholder="08X XXX XXXX"></div>
+      </div>
+      <div class="ff"><label>Service</label>
+        <select>
+          <option value="">What do you need?</option>
+          <option>Emergency Callout</option>
+          <option>Domestic / Rewire</option>
+          <option>Fault Finding</option>
+          <option>EV Charger</option>
+          <option>Commercial</option>
+          <option>Testing / Cert</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="ff"><label>Details</label><textarea placeholder="Brief description..."></textarea></div>
+      <button class="comic-button full" style="margin-top:4px" onclick="alert('Thanks! Dan will call you back shortly.\n\nOr call now: 083 800 1644')">⚡ Request Callback</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><b>SPARKS</b> ELECTRICAL</div>
+  <p>© 2026 Sparks Electrical Installation Services Ltd · Dublin · RECI Registered</p>
+</footer>
+
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+let W,H,P=[],mx=-999,my=-999;
+const resize=()=>{W=c.width=innerWidth;H=c.height=innerHeight};
+resize();addEventListener('resize',resize);
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+class S{
+  constructor(x,y,burst){
+    this.x=x??Math.random()*W;this.y=y??Math.random()*H;
+    this.vx=(Math.random()-.5)*(burst?7:2.5);
+    this.vy=(Math.random()-.5)*(burst?7:2.5)-(burst?4:1);
+    this.l=1;this.d=burst?.025+Math.random()*.02:.005+Math.random()*.007;
+    this.r=burst?2+Math.random()*2.5:1+Math.random()*1.5;
+    this.col=Math.random()>.35?'#f5c518':'#ff6b1a';
+    this.t=[];this.mt=burst?9:6;
+  }
+  step(){
+    this.t.unshift({x:this.x,y:this.y});
+    if(this.t.length>this.mt)this.t.pop();
+    this.x+=this.vx;this.y+=this.vy;this.vy+=.035;this.vx*=.985;this.l-=this.d;
+    return this.l>0;
+  }
+  draw(){
+    ctx.save();
+    for(let i=0;i<this.t.length;i++){
+      ctx.globalAlpha=this.l*(1-i/this.t.length)*.7;
+      ctx.fillStyle=this.col;
+      const s=this.r*(1-i/this.t.length);
+      ctx.beginPath();ctx.arc(this.t[i].x,this.t[i].y,Math.max(s,.1),0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=this.l;ctx.fillStyle=this.col;
+    ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+}
+addEventListener('click',e=>{for(let i=0;i<22;i++)P.push(new S(e.clientX,e.clientY,true))});
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  if(P.length<70&&Math.random()<.12)P.push(new S());
+  if(Math.random()<.25&&mx>0)P.push(new S(mx+(Math.random()-.5)*16,my+(Math.random()-.5)*16,false));
+  P.forEach(p=>{const dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<100){p.vx+=dx*.0025;p.vy+=dy*.0025}});
+  P=P.filter(p=>{const a=p.step();if(a)p.draw();return a});
+  if(P.length>180)P.splice(0,15);
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}));
+</script>
+</body>
+</html>
